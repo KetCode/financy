@@ -1,0 +1,35 @@
+# Financy
+
+## Descrição e requisitos funcionais do Back-end
+
+Nesse projeto back-end, será desenvolvido uma API para gerenciar a organização das finanças.
+
+## Funcionalidades e Regras
+
+[x] O usuário pode criar uma conta e fazer login
+[x] O usuário pode ver e gerenciar apenas as transações e categorias criadas por ele
+[x] Deve ser possível criar uma transação
+[x] Deve ser possível deletar uma transação
+[x] Deve ser possível editar uma transação
+[x] Deve ser possível listar todas as transações
+[x] Deve ser possível criar uma categoria
+[x] Deve ser possível deletar uma categoria
+[x] Deve ser possível editar uma categoria
+[x] Deve ser possível listar todas as categorias
+
+
+## Modo de uso
+
+### 1. Instalar dependências
+`npm install`
+
+### 2. Gerar o Prisma Client
+`npx prisma generate`
+
+### 3. Aplicar as migrations e preparar o banco SQLite
+`npx prisma migrate dev`
+
+### 4. Iniciar o backend
+`npm run dev`
+
+#TypeScript #GraphQL #Prisma #SQLite
