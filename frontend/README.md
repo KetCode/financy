@@ -16,6 +16,7 @@ Nesse projeto front-end será desenvolvido uma aplicação React que, em conjunt
 [ ] Deve ser possível deletar uma categoria
 [ ] Deve ser possível editar uma categoria
 [ ] Deve ser possível listar todas as categorias
+[ ] É obrigatória a criação de uma aplicação React usando GraphQL para consultas na API e Vite como bundler
 
 
 ## Modo de uso
