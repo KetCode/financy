@@ -1,19 +1,25 @@
 import { useState } from "react"
 import logo from "../assets/logo.svg"
+import type { SubmitEvent } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { AlertCircle, Eye, EyeClosed, Lock, Mail, UserRoundPlus } from "lucide-react"
 import { Link } from "react-router-dom"
+import { useAuthStore } from "@/stores/auth"
+import { toast } from "sonner"
 
 export function Login() {
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false);
     const [errors, setErrors] = useState({
         email: "",
         password: ""
     })
+
+    const login = useAuthStore((state) => state.login)
 
     const validateForm = () => {
         const newErrors = { email: "", password: "" };
@@ -32,9 +38,22 @@ export function Login() {
         return !Object.values(newErrors).some(error => error !== "")
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         if (!validateForm()) return
+        setLoading(true)
+
+        try{
+            const loginMutate = await login({ email, password })
+            if(loginMutate) {
+                toast.success("Login realizado com sucesso!")
+            }
+        } catch (error) {
+            toast.error("Falha ao realizar o login")
+            console.error("Erro ao logar:", error)
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -99,7 +118,7 @@ export function Login() {
                             <a href="#" className="text-sm text-brand-base hover:underline">Recuperar senha</a>
                         </div>
 
-                        <Button type="submit" className="w-full bg-brand-base hover:bg-brand-dark h-12">Entrar</Button>
+                        <Button type="submit" className="w-full bg-brand-base hover:bg-brand-dark h-12" disabled={loading}>Entrar</Button>
 
                         <div className="my-2 flex items-center gap-3">
                             <div className="h-px flex-1 items-center gap-3 border-b border-gray-300" />

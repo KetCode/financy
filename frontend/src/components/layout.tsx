@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/sonner"
+import { Header } from "./header"
 
 interface LayoutProps {
   children: React.ReactNode
@@ -7,8 +8,9 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-gray-100">
-        <main className="mx-auto px-16 py-12">{children}</main>
-        <Toaster />
+      <Header />
+      <main className="mx-auto p-12">{children}</main>
+      <Toaster />
     </div>
   )
 }

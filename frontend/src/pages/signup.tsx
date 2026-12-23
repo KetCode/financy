@@ -1,21 +1,27 @@
 import { useState } from "react"
 import logo from "../assets/logo.svg"
+import type { SubmitEvent } from "react"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
 import { AlertCircle, Eye, EyeClosed, Lock, LogIn, Mail, UserRound } from "lucide-react"
 import { Link } from "react-router-dom"
+import { useAuthStore } from "@/stores/auth"
+import { toast } from "sonner"
 
 export function Signup() {
     const [name, setName] = useState("")
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
     const [showPassword, setShowPassword] = useState(false);
+    const [loading, setLoading] = useState(false)
     const [errors, setErrors] = useState({
         name: "",
         email: "",
         password: ""
     })
+
+    const signup = useAuthStore((state) => state.signup)
 
     const validateForm = () => {
         const newErrors = { name: "", email: "", password: "" };
@@ -40,9 +46,22 @@ export function Signup() {
         return !Object.values(newErrors).some(error => error !== "")
     }
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
         if (!validateForm()) return
+        setLoading(true)
+
+        try {
+            const signupMutate = await signup({ name, email, password })
+            if(signupMutate) {
+                toast.success("Cadastro realizado com sucesso!")
+            }
+        } catch (error) {
+            toast.error("Erro ao realizar cadastro")
+            console.log("Erro ao cadastrar", error)
+        } finally {
+            setLoading(false)
+        }
     }
 
     return (
@@ -125,7 +144,7 @@ export function Signup() {
                             <a href="#" className="text-sm text-brand-base hover:underline">Recuperar senha</a>
                         </div>
 
-                        <Button type="submit" className="w-full bg-brand-base hover:bg-brand-dark h-12">Cadastrar</Button>
+                        <Button type="submit" className="w-full bg-brand-base hover:bg-brand-dark h-12" disabled={loading}>Cadastrar</Button>
 
                         <div className="my-2 flex items-center gap-3">
                             <div className="h-px flex-1 items-center gap-3 border-b border-gray-300" />
