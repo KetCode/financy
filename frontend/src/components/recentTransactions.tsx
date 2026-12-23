@@ -65,7 +65,7 @@ export function RecentTransactions({ transactions, onViewAll, onNewTransaction }
         </CardContent>
 
         <CardFooter className="flex items-center justify-center border-t border-gray-200 py-5!">
-            <Button onClick={onViewAll} className="flex items-center gap-1 text-sm font-medium text-brand-base hover:text-brand-base" variant="ghost" size="sm">
+            <Button onClick={onNewTransaction} className="flex items-center gap-1 text-sm font-medium text-brand-base hover:text-brand-base" variant="ghost" size="sm">
                 <Plus className="h-5 w-5" />
                 Nova transação
             </Button>
