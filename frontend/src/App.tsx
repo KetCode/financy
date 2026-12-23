@@ -1,10 +1,16 @@
+import { Layout } from "@/components/layout"
+import { Route, Routes } from "react-router-dom"
+import { Login } from "./pages/login"
+import { Signup } from "./pages/signup"
+
 function App() {
   return (
-    <div className="min-h-screen bg-brand-dark flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-white">
-        Financy App
-      </h1>
-    </div>
+    <Layout>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
+      </Routes>
+    </Layout>
   )
 }
 

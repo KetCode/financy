@@ -7,7 +7,7 @@ interface LayoutProps {
 export function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-gray-100">
-        <main className="mx-auto px-16 py-4">{children}</main>
+        <main className="mx-auto px-16 py-12">{children}</main>
         <Toaster />
     </div>
   )
