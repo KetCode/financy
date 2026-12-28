@@ -19,8 +19,8 @@ export function CategoryPage() {
     const [openDialog, setOpenDialog] = useState(false)
     const [openDeleteDialog, setOpenDeleteDialog] = useState(false)
     const [selectedCategory, setSelectedCategory] = useState<Category | null>(null)
-    const { categories, loading: loadingCategories, refetch: refetchCategories } = useCategories()
-    const { transactions, loading: loadingTransactions } = useTransactions()
+    const { categories } = useCategories()
+    const { transactions } = useTransactions()
 
     const transactionCounts = transactions.reduce<Record<string, number>>((acc, transaction) => {
         acc[transaction.categoryId] = (acc[transaction.categoryId] ?? 0) + 1
@@ -50,7 +50,6 @@ export function CategoryPage() {
                 id: selectedCategory.id,
             },
         })
-        
     }
     
     return (

@@ -1,3 +1,4 @@
+import { format, isValid, parseISO } from "date-fns"
 import {
     CarFront,
     Utensils,
@@ -62,7 +63,25 @@ export function getCategoryIcon(name: string) {
     return categoryIcons.find((item) => item.name === name)?.component ?? CircleHelp
 }
 
-export const formatCurrency = (value: number) => new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-}).format(value)
+export const formatCurrency = (value: number, showSymbol = true) => {
+    if (!showSymbol) {
+        return new Intl.NumberFormat("pt-BR", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+        }).format(value)
+    }
+    
+    return new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    }).format(value)
+}
+
+export function toDateInputValue(value?: string | null): string {
+    if (!value) return ""
+    const trimmed = value.trim()
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed
+
+    const parsed = parseISO(trimmed)
+    return isValid(parsed) ? format(parsed, "yyyy-MM-dd") : ""
+}

@@ -11,8 +11,8 @@ import { formatCurrency } from "@/lib/utils";
 
 export function Dashboard() {
     const [openDialog, setOpenDialog] = useState(false)
-    const { categories, loading: loadingCategories, refetch: refetchCategories } = useCategories()
-    const { transactions, loading: loadingTransactions } = useTransactions()
+    const { categories } = useCategories()
+    const { transactions } = useTransactions()
     
     const transactionCounts = transactions.reduce<Record<string, number>>((acc, transaction) => {
         acc[transaction.categoryId] = (acc[transaction.categoryId] ?? 0) + 1

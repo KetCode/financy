@@ -16,12 +16,12 @@ export function DeleteDialog({open, onOpenChange, title, loading, onDelete}: Del
                 <DialogHeader>
                     <DialogTitle className="font-semibold">Confirmar exclusão</DialogTitle>
                 </DialogHeader>
-                    <p className="text-sm text-gray-600">
+                    <span className="text-sm text-gray-600">
                     Tem certeza que deseja remover
                     <span className="font-medium"> {title}</span>? 
                     <br></br>
-                    <p className="text-xs text-gray-400">Essa ação não poderá ser desfeita.</p>
-                    </p>
+                    <span className="text-xs text-gray-400">Essa ação não poderá ser desfeita.</span>
+                    </span>
                 <DialogFooter>
                     <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}> Cancelar </Button>
                     <Button variant="destructive" onClick={onDelete} disabled={loading || !title}>Remover</Button>

@@ -43,7 +43,7 @@ export function RecentTransactions({ transactions, onViewAll, onNewTransaction }
                             </div>
                             <div className="flex flex-col gap-0.5">
                                 <span className="text-base font-medium text-gray-800">{transaction.description}</span>
-                                <span className="text-sm text-gray-600">{format(parseISO(transaction.date), "dd/MM/yyyy")}</span>
+                                <span className="text-sm text-gray-600">{format(parseISO(transaction.date), "dd/MM/yy")}</span>
                             </div>
                         </div>
 

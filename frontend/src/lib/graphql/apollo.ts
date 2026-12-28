@@ -26,7 +26,9 @@ const errorLink = new ErrorLink(({ error }) => {
   loggingOut = true
 
   useAuthStore.getState().logout()
-  window.location.replace("/login")
+  apolloClient.clearStore().finally(() => {
+    if (window.location.pathname !== "/login") window.location.replace("/login")
+  })
 })
 
 export const apolloClient = new ApolloClient({

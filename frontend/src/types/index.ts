@@ -53,7 +53,7 @@ export interface Transaction {
     updated: string
 }
 
-export interface CreateTransactionInput {
+export interface TransactionInput {
     description: string
     amount: number
     type: TransactionType

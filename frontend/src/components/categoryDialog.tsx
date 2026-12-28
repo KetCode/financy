@@ -23,7 +23,7 @@ export function CategoryDialog ({ open, onOpenChange, category }: CategoryDialog
     const [icon, setIcon] = useState(categoryIcons[0].name)
     const [color, setColor] = useState(categoryColors[0])
     const [errors, setErrors] = useState({ name: "" })
-    const isEditing = !!category
+    const isEditing = !!category?.id
     
     const [createCategory, { loading: creating }] = useMutation(CREATE_CATEGORY, {
         onCompleted() {
@@ -64,8 +64,6 @@ export function CategoryDialog ({ open, onOpenChange, category }: CategoryDialog
             color
         }
         if (category?.id) {
-            console.log(category.id)
-            console.log(data)
             await updateCategory({
                 variables: {
                     id: category.id,
