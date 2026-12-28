@@ -8,7 +8,9 @@ import { LOGIN } from '@/lib/graphql/mutations/login'
 interface AuthState {
     user: User | null
     token: string | null
+    refreshToken: string | null
     isAuthenticated: boolean
+    setToken: (token: string | null) => void
     signup: (data: RegisterInput) => Promise<boolean>
     login: (data: LoginInput) => Promise<boolean>
     updateUser: (User: Partial<User>) => void
@@ -20,7 +22,9 @@ export const useAuthStore = create<AuthState>() (
         (set) => ({
             user: null,
             token: null,
+            refreshToken: null,
             isAuthenticated: false,
+            setToken: (token) => set({ token, isAuthenticated: Boolean(token) }),
             login: async (LoginData: LoginInput) => {
                 try {
                     const { data } = await apolloClient.mutate({
@@ -33,9 +37,10 @@ export const useAuthStore = create<AuthState>() (
                         }
                     })
                     if(data?.login) {
-                        const { token, user } = data.login
+                        const { token, refreshToken = null, user } = data.login
                         set({ 
                             token, 
+                            refreshToken,
                             user: {
                                 id: user.id,
                                 name: user.name,
@@ -43,7 +48,7 @@ export const useAuthStore = create<AuthState>() (
                                 createdAt: user.createdAt,
                                 updatedAt: user.updatedAt
                             }, 
-                            isAuthenticated: true
+                            isAuthenticated: true,
                         })
                         return true
                     }
@@ -66,9 +71,10 @@ export const useAuthStore = create<AuthState>() (
                         }
                     })
                     if(data?.register) {
-                        const { token, user } = data.register
+                        const { token, refreshToken = null, user } = data.register
                         set({ 
                             token, 
+                            refreshToken,
                             user: {
                                 id: user.id,
                                 name: user.name,
@@ -90,9 +96,9 @@ export const useAuthStore = create<AuthState>() (
                 set({
                     user: null,
                     token: null,
+                    refreshToken: null,
                     isAuthenticated: false
                 })
-                apolloClient.clearStore()
             },
             updateUser: (updateData) => {
                 set((state) => ({
