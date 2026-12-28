@@ -28,6 +28,8 @@ export function Signup() {
 
         if (!name.trim()) {
             newErrors.name = "Nome é obrigatório";
+        } else if (name.trim().length < 3) {
+            newErrors.name = "Nome deve ter pelo menos 3 caracteres"
         }
 
         if (!email.trim()) {
@@ -38,7 +40,7 @@ export function Signup() {
 
         if (!password.trim()) {
             newErrors.password = "Senha é obrigatória";
-        } else if (password.length < 6) {
+        } else if (password.length < 8) {
             newErrors.password = "Senha deve ter pelo menos 8 caracteres";
         }
 
@@ -57,8 +59,12 @@ export function Signup() {
                 toast.success("Cadastro realizado com sucesso!")
             }
         } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : ""
             toast.error("Erro ao realizar cadastro")
             console.log("Erro ao cadastrar", error)
+
+            if (errorMessage.toLowerCase().includes("email") || errorMessage.toLowerCase().includes("cadastrado")) setErrors((prev) => ({...prev, email: "Este e-mail já está cadastrado"}))
+            else toast.error(errorMessage || "Erro ao criar conta")
         } finally {
             setLoading(false)
         }
@@ -73,7 +79,7 @@ export function Signup() {
                     <CardDescription className="text-gray-600">Comece a controlar suas finanças ainda hoje</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form onSubmit={handleSubmit} className="space-y-4">
+                    <form onSubmit={handleSubmit} className="space-y-4" noValidate>
                         <div className="space-y-2 group">
                             <Label htmlFor="name" className="block text-sm font-medium text-gray-700 group-focus-within:text-brand-base">Nome completo</Label>
                             <div className="flex items-center relative">
@@ -82,7 +88,10 @@ export function Signup() {
                                     type="text"
                                     value={name}
                                     placeholder="Seu nome completo"
-                                    onChange={(e) => setName(e.target.value)}
+                                    onChange={(e) => {
+                                        setName(e.target.value)
+                                        if (errors.name) setErrors((prev) => ({ ...prev, name: ""}))
+                                    }}
                                     className="peer w-full border border-gray-300 rounded-md h-12 pl-10 focus:outline-none focus:ring-0 focus:caret-brand-base text-base placeholder:text-gray-400 not-placeholder-shown:text-gray-800"
                                 />
                                 <UserRound className={`pointer-events-none absolute left-3 h-4 w-4 ${errors.name ? "text-danger" : "text-gray-400 group-focus-within:text-brand-base peer-not-placeholder-shown:text-gray-800"}`} />
@@ -102,7 +111,10 @@ export function Signup() {
                                     type="email"
                                     value={email}
                                     placeholder="mail@examplo.com"
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    onChange={(e) => {
+                                        setEmail(e.target.value)
+                                        if (errors.email) setErrors((prev) => ({ ...prev, email: ""}))
+                                    }}
                                     className="peer w-full border border-gray-300 rounded-md h-12 pl-10 focus:outline-none focus:ring-0 focus:caret-brand-base text-base placeholder:text-gray-400 not-placeholder-shown:text-gray-800"
                                 />
                                 <Mail className={`pointer-events-none absolute left-3 h-4 w-4 ${errors.email ? "text-danger" : "text-gray-400 group-focus-within:text-brand-base peer-not-placeholder-shown:text-gray-800"}`} />
@@ -122,7 +134,10 @@ export function Signup() {
                                     type={showPassword ? "text" : "password"}
                                     value={password}
                                     placeholder="Digite sua senha"
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    onChange={(e) => {
+                                        setPassword(e.target.value)
+                                        if (errors.password) setErrors((prev) => ({ ...prev, password: ""}))
+                                    }}
                                     className="peer w-full border border-gray-300 rounded-md h-12 pl-10 pr-12 focus:outline-none focus:ring-0 focus:caret-brand-base text-base placeholder:text-gray-400 not-placeholder-shown:text-gray-800"
                                 />
                                 <Lock className={`pointer-events-none absolute left-3 h-4 w-4 ${errors.password ? "text-danger" : "text-gray-400 group-focus-within:text-brand-base peer-not-placeholder-shown:text-gray-800"}`} />

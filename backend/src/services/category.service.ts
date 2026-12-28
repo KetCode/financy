@@ -34,11 +34,12 @@ export class CategoryService {
         if (!category) throw new Error('Categoria não existe')
     
         if (data.name) {
-            const findCategory = await prismaClient.category.findUnique({
+            const findCategory = await prismaClient.category.findFirst({
                 where: {
-                    name_userId: {
-                        name: data.name,
-                        userId
+                    name: data.name,
+                    userId,
+                    NOT: {
+                        id
                     }
                 }
             })

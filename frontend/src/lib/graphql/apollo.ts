@@ -17,6 +17,6 @@ const authLink = new SetContextLink((prevContext) => {
 })
 
 export const apolloClient = new ApolloClient({
-  link: ApolloLink.from([httpLink, authLink]),
+  link: ApolloLink.from([authLink, httpLink]),
   cache: new InMemoryCache(),
 })

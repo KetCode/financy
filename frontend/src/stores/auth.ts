@@ -11,6 +11,7 @@ interface AuthState {
     isAuthenticated: boolean
     signup: (data: RegisterInput) => Promise<boolean>
     login: (data: LoginInput) => Promise<boolean>
+    updateUser: (User: Partial<User>) => void
     logout: () => void
 }
 
@@ -92,6 +93,11 @@ export const useAuthStore = create<AuthState>() (
                     isAuthenticated: false
                 })
                 apolloClient.clearStore()
+            },
+            updateUser: (updateData) => {
+                set((state) => ({
+                    user: state.user ? { ...state.user, ...updateData } : null
+                }))
             }
         }),
         {

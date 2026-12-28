@@ -1,124 +1,62 @@
-import { CategoryCard } from "@/components/categoriesCard";
+import { CategoryList } from "@/components/categoriesList";
 import { RecentTransactions } from "@/components/recentTransactions";
 import { SummaryCard } from "@/components/summaryCard";
+import { TransactionDialog } from "@/components/transactionDialog";
 import { CircleArrowDown, CircleArrowUp, Wallet } from "lucide-react";
+import { useState } from "react";
+import { useCategories } from "@/hooks/useCategories";
+import { useTransactions } from "@/hooks/useTransactions";
+import { TransactionType } from "@/types";
+import { formatCurrency } from "@/lib/utils";
 
 export function Dashboard() {
+    const [openDialog, setOpenDialog] = useState(false)
+    const { categories, loading: loadingCategories, refetch: refetchCategories } = useCategories()
+    const { transactions, loading: loadingTransactions } = useTransactions()
+    
+    const transactionCounts = transactions.reduce<Record<string, number>>((acc, transaction) => {
+        acc[transaction.categoryId] = (acc[transaction.categoryId] ?? 0) + 1
+        return acc
+    }, {})
 
-    const categories = [
-        {
-            name: "Alimentação",
-            items: 12,
-            amount: "R$ 542,30",
-            color: "text-blue-700",
-            background: "bg-blue-100",
-        },
-        {
-            name: "Transporte",
-            items: 8,
-            amount: "R$ 385,50",
-            color: "text-purple-700",
-            background: "bg-purple-100",
-        },
-        {
-            name: "Mercado",
-            items: 3,
-            amount: "R$ 298,75",
-            color: "text-orange-700",
-            background: "bg-orange-100",
-        },
-        {
-            name: "Entretenimento",
-            items: 2,
-            amount: "R$ 186,20",
-            color: "text-pink-700",
-            background: "bg-pink-100",
-        },
-        {
-            name: "Utilidades",
-            items: 7,
-            amount: "R$ 245,80",
-            color: "text-yellow-700",
-            background: "bg-yellow-100",
-        },
-    ];
+    const transactionAmounts = (transactions ?? []).reduce<Record<string, number>>((acc, transaction) => {
+        acc[transaction.categoryId] = (acc[transaction.categoryId] ?? 0) + Number(transaction.amount)
+        return acc
+    }, {})
 
-    const transactions = [
-        {
-            id: 1,
-            title: "Pagamento de Salário",
-            category: "Receita",
-            date: "01/12/25",
-            amount: "R$ 4.250,00",
-            type: "income" as const,
-            icon: Wallet,
-            iconColor: "text-green-600",
-            iconBackground: "bg-green-100",
-            categoryColor: "text-green-700",
-            categoryBackground: "bg-green-100",
-        },
-        {
-            id: 2,
-            title: "Jantar no Restaurante",
-            category: "Alimentação",
-            date: "30/11/25",
-            amount: "R$ 89,50",
-            type: "expense" as const,
-            icon: Wallet,
-            iconColor: "text-blue-600",
-            iconBackground: "bg-blue-100",
-            categoryColor: "text-blue-700",
-            categoryBackground: "bg-blue-100",
-        },
-        {
-            id: 3,
-            title: "Posto de Gasolina",
-            category: "Transporte",
-            date: "29/11/25",
-            amount: "R$ 100,00",
-            type: "expense" as const,
-            icon: Wallet,
-            iconColor: "text-purple-600",
-            iconBackground: "bg-purple-100",
-            categoryColor: "text-purple-700",
-            categoryBackground: "bg-purple-100",
-        },
-        {
-            id: 4,
-            title: "Compras no Mercado",
-            category: "Mercado",
-            date: "28/11/25",
-            amount: "R$ 156,80",
-            type: "expense" as const,
-            icon: Wallet,
-            iconColor: "text-orange-600",
-            iconBackground: "bg-orange-100",
-            categoryColor: "text-orange-700",
-            categoryBackground: "bg-orange-100",
-        },
-        {
-            id: 5,
-            title: "Retorno de Investimento",
-            category: "Investimento",
-            date: "26/11/25",
-            amount: "R$ 340,25",
-            type: "income" as const,
-            icon: Wallet,
-            iconColor: "text-green-600",
-            iconBackground: "bg-green-100",
-            categoryColor: "text-green-700",
-            categoryBackground: "bg-green-100",
-        },
-    ];
+    const totals = (transactions ?? []).reduce(
+        (acc, transaction) => {
+            const amount = Number(transaction.amount) || 0
+
+            switch (transaction.type) {
+                case TransactionType.income:
+                    acc.income += amount
+                    acc.incomeCount += 1
+                    break
+                case TransactionType.expense:
+                    acc.expense += amount
+                    acc.expenseCount += 1
+                    break
+                default:
+                    break
+            }
+            return acc
+        }, { income: 0, expense: 0, incomeCount: 0, expenseCount: 0 }
+    )
+
+    const balance = totals.income - totals.expense
+    const balanceColor = balance > 0 ? "text-green-dark" : balance < 0 ? "text-red-dark" : "text-gray-800"
 
   return (
-    <div className="grid grid-cols-3 gap-6 bg-gray-100">
-      <SummaryCard title="Saldo total" value="R$ 1.000,00" icon={Wallet} iconColor="text-purple-base" />
-      <SummaryCard title="Receitas do mês" value="R$ 1.000,00" icon={CircleArrowUp} iconColor="text-brand-base" />
-      <SummaryCard title="Despesas do mês" value="R$ 1.000,00" icon={CircleArrowDown} iconColor="text-red-base" />
+    <div className="grid grid-cols-3 gap-6 items-start bg-gray-100">
+      <SummaryCard title="Saldo total" value={formatCurrency(Math.abs(balance))} icon={Wallet} iconColor="text-purple-base" valueColor={balanceColor} />
+      <SummaryCard title="Receitas do mês" value={formatCurrency(totals.income)} icon={CircleArrowUp} iconColor="text-brand-base" />
+      <SummaryCard title="Despesas do mês" value={formatCurrency(totals.expense)} icon={CircleArrowDown} iconColor="text-red-base" />
 
-      <RecentTransactions transactions={transactions} onViewAll={() => {}} onNewTransaction={() => {}} />
-      <CategoryCard categories={categories} onManage={() => {}} />
+      <RecentTransactions transactions={transactions} onViewAll={() => {}} onNewTransaction={() => setOpenDialog(true)} />
+      <CategoryList categories={categories} transactionCounts={transactionCounts} transactionAmounts={transactionAmounts} />
+
+      <TransactionDialog open={openDialog} onOpenChange={setOpenDialog} />
     </div>
   )
 }

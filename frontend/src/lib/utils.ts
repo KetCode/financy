@@ -1,3 +1,23 @@
+import {
+    CarFront,
+    Utensils,
+    ShoppingCart,
+    House,
+    BriefcaseBusiness,
+    HeartPulse,
+    PiggyBank,
+    Ticket,
+    ToolCase,
+    PawPrint,
+    Gift,
+    Dumbbell,
+    BookOpen,
+    BaggageClaim,
+    Mailbox,
+    ReceiptText,
+    CircleHelp
+} from "lucide-react"
+
 export const getInitials = (name?: string) => {
     if (!name) return ""
     const parts = name.trim().split(/\s+/)
@@ -8,3 +28,41 @@ export const getInitials = (name?: string) => {
     
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
+
+export const categoryIcons = [
+    { name: "BriefcaseBusiness", component: BriefcaseBusiness },
+    { name: "CarFront", component: CarFront },
+    { name: "HeartPulse", component: HeartPulse },
+    { name: "PiggyBank", component: PiggyBank },
+    { name: "ShoppingCart", component: ShoppingCart },
+    { name: "Ticket", component: Ticket },
+    { name: "ToolCase", component: ToolCase },
+    { name: "Utensils", component: Utensils },
+    { name: "PawPrint", component: PawPrint },
+    { name: "House", component: House },
+    { name: "Gift", component: Gift },
+    { name: "Dumbbell", component: Dumbbell },
+    { name: "BookOpen", component: BookOpen },
+    { name: "BaggageClaim", component: BaggageClaim },
+    { name: "Mailbox", component: Mailbox },
+    { name: "ReceiptText", component: ReceiptText }
+]
+
+export const categoryColors = [
+    "green",
+    "blue",
+    "purple",
+    "pink",
+    "red",
+    "orange",
+    "yellow"
+]
+
+export function getCategoryIcon(name: string) {
+    return categoryIcons.find((item) => item.name === name)?.component ?? CircleHelp
+}
+
+export const formatCurrency = (value: number) => new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+}).format(value)
