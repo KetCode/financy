@@ -37,7 +37,7 @@ model Transaction {
   categoryId String
 
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
 }
 
 model Category {
